@@ -23,21 +23,22 @@
 
 #define WAIT_FOR_SERIAL
 
-// #define MCU_TEST
-// #define I2C_SCAN
-// #define ENABLE_BAROMETER
-// #define ENABLE_IMU
-// #define ENABLE_MAGNETOMETER
-// #define ENABLE_ADS
-// #define ENABLE_GPIOEXP
-// #define ENABLE_GPS
-// #define ENABLE_LORA
-// #define ENABLE_FLASH
-#define ENABLE_CHRISTMAS
+#define MCU_TEST
+#define I2C_SCAN
+#define SPI1_SCAN
+#define SPI2_SCAN
+#define ENABLE_BAROMETER		//same barometer??
+#define ENABLE_IMU				//different IMU
+#define ENABLE_MAGNETOMETER   //different magnetometer 
+#define ENABLE_ADS
+#define ENABLE_GPIOEXP
+#define ENABLE_GPS			//different GNSS 
+#define ENABLE_LED	
+#define ENABLE_LORA  		//different lora 
+#define ENABLE_FLASH  
 
-// Please be careful
-// This will init the gpio expander by itself
-#define PYRO_TEST
+
+
 
 #ifdef ENABLE_IMU
 	LSM6DSV320XClass LSM6DSV(SPI, LSM6DSV320X_CS, LSM_INT1);
@@ -142,15 +143,11 @@ void OnCadDone(bool cadResult)
 	bool light_state = false;
 #endif
 
-#ifdef ENABLE_CHRISTMAS
-// I wanted to be cute
-#include <buzzer.h>
 
-bool cur_light_state = false;
-
-#endif
 
 void setup() {
+
+	
 	Serial.begin(9600);
 
     Serial.println("HELLO");
@@ -183,10 +180,7 @@ void setup() {
 	digitalWrite(MMC5983_CS, HIGH);
 	digitalWrite(E22_CS, HIGH);
 
-#ifdef ENABLE_CHRISTMAS
-    pinMode(BUZZER_PIN, OUTPUT);
-    digitalWrite(BUZZER_PIN, LOW);
-#endif
+
 
 #ifdef ENABLE_FLASH
 	Serial.println("Connecting to SD...");
@@ -476,33 +470,7 @@ void loop() {
 
 	#endif
 
-	#ifdef ENABLE_CHRISTMAS
-		// just play the entire song
-		// assume gpio is enabled this is for fun anyway
-
-		Serial.println("Playing song!");
-
-		for(unsigned i = 0; i < MERRY_CHRISTMAS_LENGTH; i++) {
-
-			cur_light_state = !cur_light_state;
-
-			digitalWrite(LED_BLUE, LOW);
-			digitalWrite(LED_ORANGE, LOW);
-			digitalWrite(LED_GREEN, cur_light_state ? HIGH : LOW);
-			digitalWrite(LED_RED, cur_light_state ? LOW : HIGH);
-
-			Sound cur_sound = merry_christmas[i];
-			tone(BUZZER_PIN, cur_sound.frequency);
-			delay(cur_sound.duration_ms);
-			noTone(BUZZER_PIN);
-			delay(10);
-		}
-
-		Serial.println("Delaying 2s before playing again");
-		delay(2000);
-		
-
-	#endif
+	
 
 	#ifdef ENABLE_GPIOEXP
 		gpioDigitalWrite(GpioAddress(0, 0), HIGH);
@@ -519,25 +487,7 @@ void loop() {
 		delay(1000);
 	#endif
 
-	#ifdef PYRO_TEST
-
-		char* buf[255];
-
-		gpioDigitalWrite(GpioAddress(0, 03), CUR_PYRO == 0 ? LOW : HIGH); // pyro enabled only if not 0
-		gpioDigitalWrite(GpioAddress(0, 00), CUR_PYRO == 1 ? HIGH : LOW);
-		gpioDigitalWrite(GpioAddress(0, 01), CUR_PYRO == 2 ? HIGH : LOW);
-		gpioDigitalWrite(GpioAddress(0, 07), CUR_PYRO == 3 ? HIGH : LOW);
-		gpioDigitalWrite(GpioAddress(0, 06), CUR_PYRO == 4 ? HIGH : LOW);
-
-		size_t bytes_read = Serial.readBytesUntil('\n', (char*)&buf, 10);
-		if(bytes_read > 0) {
-			CUR_PYRO = (CUR_PYRO + 1) % 5;
-			Serial.printf("Cur pyro: %d\n", CUR_PYRO);
-		}
-
-
-
-	#endif
+	
 
 	#ifdef ENABLE_BAROMETER
 		MS.read(12);
