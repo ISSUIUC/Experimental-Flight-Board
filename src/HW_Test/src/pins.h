@@ -1,79 +1,70 @@
 #pragma once
 
-// SPI sensor bus
-#define SPI_MISO 3
-#define SPI_MOSI 2
-#define SPI_SCK 1
+// SPI 2
+#define SPI2_MOSI 28
+#define SPI2_MISO 29
+#define SPI2_SCK 30
 
-// barometer chip select
-#define MS5611_CS 44
+//SPI 1
+#define SPI1_SCK 38
+#define SPI1_MOSI 39
+#define SPI1_MISO 40
 
-// magnetometer chip select
-#define MMC5983_CS 4
-#define MAG_INT 7
+// I2C
+#define I2C_SCL 32
+#define I2C_SDA 33
 
-// IMU chip select, interrupt
-#define LSM_INT1 15
-#define LSM_INT2 42
-#define LSM6DSV320X_CS 43
+// USB
+#define USB_D_NEG 23
+#define USB_D_POS 24
 
-// i2c bus pins
-#define I2C_SDA 21
-#define I2C_SCL 26
+// MAGNETOMOTER
+#define MAG_INT 34
+#define MAG_CS 36
 
-// Buzzer pins
-#define BUZZER_PIN 12
-#define BUZZER_CHANNEL 1
+// FLASH
+#define FLASHDAT1 19
+#define FLASH_DAT0 20
+#define FLASH_CMD 21
+#define FLASH_CLK 22
+#define FLASH_DAT3 25
+#define FLASH_DAT2 26
 
-// GPIO Expander pins
-#define EXP_RESET 13
-#define EXP_INT 48
+// LED
+#define LED_RED 16
+#define LED_ORANGE 17
+#define LED_BLUE 18
 
-// GPS pins
-#define SAM_RESET 5
+// B_UART for GNSS
+#define B_UART_TX 14
+#define B_UART_RX 13
 
-// pyro pins
-#define PYRO_GLOBAL_ARM_PIN GpioAddress(0, 3)
-#define PYROA_FIRE_PIN GpioAddress(0, 0)
-#define PYROB_FIRE_PIN GpioAddress(0, 1)
-#define PYROC_FIRE_PIN GpioAddress(0, 7)
-#define PYROD_FIRE_PIN GpioAddress(0, 6)
-#define PYRO_PG GpioAddress(0, 4)
+// GNSS
+#define N_GNSS_RESET 10
+#define GNSS_EXT_INT 11
+#define LNA_EN 12
 
-// Continuity pins (on the ADC)
-#define SENSE_A 0
-#define SENSE_B 1
-#define SENSE_C 4
-#define SENSE_D 5
 
-// Voltage pins (on the ADC)
-#define PYRO_SENSE 2
-#define VCAP_SENSE 6
-#define VBAT_SENSE 7
+// LORA2021 transceiver module
+#define LR2021_GPIO7 5
+#define LR2021_GPIO8 6
+#define LR2021_GPIO9 7
+#define LR2021_nRST 8
+#define LR2021_CS 9
+#define LR2021_BUSY 15
 
-// E22 (radio)
-#define E22_CS 37
-#define E22_DI01 41
-#define E22_DI03 40
-#define E22_BUSY 38
-#define E22_RXEN 39
-#define E22_RESET 6
+//BAROMETER
+#define MS5611_CS 37
 
-// LEDs
-#define LED_BLUE   8
-#define LED_GREEN  9
-#define LED_ORANGE 10
-#define LED_RED    11
+// K-Type Thermocouple ADC
+#define MAX31856_CS_1 31
+#define MAX31856_CS_2 27
 
-// FLASH memory pins
+//others
+#define BOOT_SW 4
+#define LSM_CS 35 
+#define GND 1
+#define EN 45
 
-#define FLASH_CMD 47
-#define FLASH_CLK 16
-#define FLASH_DAT0 33
-#define FLASH_DAT1 34
-#define FLASH_DAT2 18
-#define FLASH_DAT3 17
 
-//Board to Board pins
-#define B2B_EN 36
-#define B2B_READY 35
+
