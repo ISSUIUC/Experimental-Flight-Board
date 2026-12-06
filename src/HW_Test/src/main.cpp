@@ -27,7 +27,7 @@
 #define I2C_SCAN
 #define SPI1_SCAN
 #define SPI2_SCAN
-#define ENABLE_BAROMETER		//same barometer??
+#define ENABLE_BAROMETER		
 #define ENABLE_IMU				//different IMU
 #define ENABLE_MAGNETOMETER   //different magnetometer 
 #define ENABLE_ADS
@@ -41,7 +41,7 @@
 
 
 #ifdef ENABLE_IMU
-	LSM6DSV320XClass LSM6DSV(SPI, LSM6DSV320X_CS, LSM_INT1);
+	LSM6DSV320XClass LSM6DSV(SPI, LSM_CS, LSM_INT1);
 #endif
 
 #ifdef ENABLE_LORA
@@ -161,23 +161,23 @@ void setup() {
 
 	delay(1000);
 
-    SPI.begin(SPI_SCK, SPI_MISO, SPI_MOSI);
+    SPI.begin(SPI1_SCK, SPI1_MISO, SPI1_MOSI);
+	SPI.begin(SPI2_SCK, SPI2_MISO, SPI2_MOSI);
 
 	Wire.begin(I2C_SDA, I2C_SCL);
 	Serial.println("Initialized SPI");
 
-	pinMode(LSM6DSV320X_CS, OUTPUT);
-	pinMode(MMC5983_CS, OUTPUT);
+	pinMode(LSM_CS, OUTPUT);
+	pinMode(MAG_CS, OUTPUT);
 	pinMode(MS5611_CS, OUTPUT);
 	pinMode(E22_CS, OUTPUT);
 	pinMode(LED_RED, OUTPUT);
 	pinMode(LED_ORANGE, OUTPUT);
-	pinMode(LED_GREEN, OUTPUT);
 	pinMode(LED_BLUE, OUTPUT);
 
 	digitalWrite(MS5611_CS, HIGH);
-	digitalWrite(LSM6DSV320X_CS, HIGH);
-	digitalWrite(MMC5983_CS, HIGH);
+	digitalWrite(LSM_CS, HIGH);
+	digitalWrite(MAG_CS, HIGH);
 	digitalWrite(E22_CS, HIGH);
 
 
@@ -212,11 +212,11 @@ void setup() {
 	hwConfig.CHIP_TYPE = SX1262_CHIP;		  // Example uses an eByte E22 module with an SX1262
 	hwConfig.PIN_LORA_RESET = E22_RESET; // LORA RESET
 	hwConfig.PIN_LORA_NSS = E22_CS;	  // LORA SPI CS
-	hwConfig.PIN_LORA_SCLK = SPI_SCK;	  // LORA SPI CLK
-	hwConfig.PIN_LORA_MISO = SPI_MISO;	  // LORA SPI MISO
+	hwConfig.PIN_LORA_SCLK = SPI2_SCK;	  // LORA SPI CLK
+	hwConfig.PIN_LORA_MISO = SPI2_MISO;	  // LORA SPI MISO
 	hwConfig.PIN_LORA_DIO_1 = E22_DI01; // LORA DIO_1
 	hwConfig.PIN_LORA_BUSY = E22_BUSY;	  // LORA SPI BUSY
-	hwConfig.PIN_LORA_MOSI = SPI_MOSI;	  // LORA SPI MOSI
+	hwConfig.PIN_LORA_MOSI = SPI2_MOSI;	  // LORA SPI MOSI
 	hwConfig.RADIO_RXEN = E22_RXEN;		  // LORA ANTENNA RX ENABLE
 	hwConfig.USE_DIO2_ANT_SWITCH = true;	  // Example uses an CircuitRocks Alora RFM1262 which uses DIO2 pins as antenna control
 	hwConfig.USE_DIO3_TCXO = false;			  // Example uses an CircuitRocks Alora RFM1262 which uses DIO3 to control oscillator voltage
@@ -449,7 +449,6 @@ void loop() {
 
 		digitalWrite(LED_RED, light_state ? HIGH : LOW);
 		digitalWrite(LED_ORANGE, light_state ? HIGH : LOW);
-		digitalWrite(LED_GREEN, light_state ? HIGH : LOW);
 		digitalWrite(LED_BLUE, light_state ? HIGH : LOW);
 
 	#endif
